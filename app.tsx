@@ -32,4 +32,4 @@ function Page() {
     {data && <p className="mt-4 text-xs text-muted-foreground">Данные получены: {when(data.updatedAt)}. Повторный запрос использует кеш до одной минуты.</p>}
   </main></div>;
 }
-export default definePluginApp(app => { app.slots.navPanel({ id: "usage", title: "Лимиты Antigravity", icon: "Gauge", path: "usage", component: Page }); });
+export default definePluginApp(app => { app.slots.navPanel({ id: "usage", title: "Лимиты Antigravity", icon: "agy-usage/antigravity", path: "usage", component: Page }); });

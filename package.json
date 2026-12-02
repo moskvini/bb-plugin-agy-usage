@@ -1,9 +1,50 @@
 {
   "name": "bb-plugin-agy-usage",
   "version": "0.1.0",
+  "description": "Показывает остатки 5-часовых и недельных лимитов Antigravity в боковой панели bb через agy CLI.",
   "type": "module",
-  "engines": { "bb": ">=0.50", "bbPluginSdk": ">=0.6.157" },
-  "bb": { "name": "Лимиты Antigravity", "description": "Остатки лимитов Antigravity через agy CLI.", "branding": { "icon": "Gauge" }, "server": "./server.ts", "app": "./app.tsx" },
-  "dependencies": { "zod": "^4.6.5" },
-  "devDependencies": { "@get-bb/plugin-sdk": "0.6.157", "@types/node": "^22.0.0", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "typescript": "^5.7.0" }
+  "keywords": [
+    "bb-plugin",
+    "antigravity",
+    "agy",
+    "usage"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/moskvini/bb-plugin-agy-usage.git"
+  },
+  "homepage": "https://github.com/moskvini/bb-plugin-agy-usage#readme",
+  "engines": {
+    "bb": ">=0.50",
+    "bbPluginSdk": ">=0.6.157"
+  },
+  "bb": {
+    "name": "Лимиты Antigravity",
+    "description": "Показывает остатки 5-часовых и недельных лимитов Antigravity в боковой панели bb через agy CLI.",
+    "branding": {
+      "icon": "./icons/antigravity.svg",
+      "experimental_icons": {
+        "antigravity": "./icons/antigravity.svg"
+      }
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx",
+    "skills": [
+      "skills"
+    ]
+  },
+  "scripts": {
+    "build": "bb plugin build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.157",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
 }
