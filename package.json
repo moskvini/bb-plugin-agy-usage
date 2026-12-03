@@ -16,7 +16,7 @@
   "homepage": "https://github.com/moskvini/bb-plugin-agy-usage#readme",
   "engines": {
     "bb": ">=0.50",
-    "bbPluginSdk": ">=0.6.157"
+    "bbPluginSdk": ">=0.6.216"
   },
   "bb": {
     "name": "Лимиты Antigravity",
@@ -41,10 +41,12 @@
     "zod": "^4.6.5"
   },
   "devDependencies": {
-    "@get-bb/plugin-sdk": "0.6.157",
+    "@get-bb/plugin-sdk": "0.6.216",
+    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "hono": "^4.13.23",
     "typescript": "^5.7.0"
   }
 }
