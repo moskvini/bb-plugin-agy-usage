@@ -11,8 +11,7 @@ type Bucket = {
 };
 
 type Usage = {
-  groups: { name: string; buckets: Bucket[] }[];
-  updatedAt: string;
+  accounts: { name: string; groups: { name: string; buckets: Bucket[] }[] | null; updatedAt: string | null; error: string | null }[];
 };
 
 const TIME_ZONE = "America/Los_Angeles";
@@ -251,38 +250,30 @@ function UsageDisclosure({ dismiss }: { dismiss: () => void }) {
         ) : data === null ? (
           <LoadingSkeleton />
         ) : (
-          <>
-            <div className={`${GRID_CLASS} gap-y-2.5`}>
-              {data.groups.map((group) => (
-                <section
-                  key={group.name}
-                  aria-label={group.name}
-                  className="col-span-full grid grid-cols-subgrid border-t border-sidebar-border pt-2.5 first:border-t-0 first:pt-0"
-                >
-                  <div className="col-span-full flex h-5 min-w-0 items-center">
-                    <h3
-                      title={group.name}
-                      className="min-w-0 flex-1 truncate text-2xs font-medium text-sidebar-foreground"
-                    >
-                      {group.name}
-                    </h3>
-                  </div>
-                  {sortBuckets(group.buckets).map((bucket) => (
-                    <BucketRow key={bucket.id} bucket={bucket} now={now} />
-                  ))}
-                </section>
-              ))}
-            </div>
-            <div
-              className="mt-2.5 flex min-w-0 items-center justify-between gap-2 border-t border-sidebar-border pt-2 text-2xs text-subtle-foreground"
-              title={`Данные получены: ${formatFullDateTime(data.updatedAt)} (Лос-Анджелес). Повторный запрос использует кеш до одной минуты.`}
-            >
-              <span className="shrink-0">Остаток</span>
-              <span className="min-w-0 truncate tabular-nums">
-                {formatTime(data.updatedAt)} · Лос-Анджелес
-              </span>
-            </div>
-          </>
+          <div className="space-y-4">
+            {data.accounts.map((account) => (
+              <section key={account.name} aria-label={account.name} className="space-y-2">
+                <h2 className="text-xs font-semibold text-sidebar-foreground">{account.name}</h2>
+                {account.error ? (
+                  <div role="alert" className="text-2xs text-warning">{account.error}</div>
+                ) : (
+                  <>
+                    <div className={`${GRID_CLASS} gap-y-2.5`}>
+                      {account.groups?.map((group) => (
+                        <section key={group.name} aria-label={group.name} className="col-span-full grid grid-cols-subgrid border-t border-sidebar-border pt-2.5 first:border-t-0 first:pt-0">
+                          <div className="col-span-full flex h-5 min-w-0 items-center">
+                            <h3 title={group.name} className="min-w-0 flex-1 truncate text-2xs font-medium text-sidebar-foreground">{group.name}</h3>
+                          </div>
+                          {sortBuckets(group.buckets).map((bucket) => <BucketRow key={bucket.id} bucket={bucket} now={now} />)}
+                        </section>
+                      ))}
+                    </div>
+                    {account.updatedAt && <div className="border-t border-sidebar-border pt-2 text-right text-2xs text-subtle-foreground" title={`Данные получены: ${formatFullDateTime(account.updatedAt)} (Лос-Анджелес). Повторный запрос использует кеш до одной минуты.`}>Обновлено: {formatTime(account.updatedAt)} · Лос-Анджелес</div>}
+                  </>
+                )}
+              </section>
+            ))}
+          </div>
         )}
       </div>
     </div>
