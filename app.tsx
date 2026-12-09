@@ -129,7 +129,12 @@ function BucketRow({ bucket, now }: { bucket: Bucket; now: number }) {
   const fullLabel = fullWindowLabel(bucket);
   const countdown = formatCountdown(bucket.reset_time, now);
   const resetAt = formatDateTime(bucket.reset_time);
-  const resetDetail = resetAt === null ? "время сброса неизвестно" : `сброс ${resetAt}`;
+  const resetDetail =
+    resetAt !== null
+      ? `сброс ${resetAt}`
+      : percent === 100
+        ? "лимит полный"
+        : "время сброса неизвестно";
   const barWidth = percent === 0 ? "0%" : `${Math.max(2, percent)}%`;
 
   return (

@@ -5,7 +5,13 @@ import { promisify } from "node:util";
 import { defineRpcContract, type BbPluginApi } from "@get-bb/plugin-sdk";
 import { z } from "zod";
 
-const bucket = z.object({ id: z.string().max(100), name: z.string().max(200), window: z.string().max(30), remaining_fraction: z.number().min(0).max(1), reset_time: z.string().max(100) });
+const bucket = z.object({
+  id: z.string().max(100),
+  name: z.string().max(200),
+  window: z.string().max(30),
+  remaining_fraction: z.number().min(0).max(1),
+  reset_time: z.string().max(100).nullish().transform((value) => value ?? ""),
+});
 const groups = z.array(z.object({ name: z.string().max(200), buckets: z.array(bucket).max(20) })).min(1).max(20);
 const account = z.object({ name: z.string(), groups: groups.nullable(), updatedAt: z.string().nullable(), error: z.string().nullable() });
 const result = z.object({ accounts: z.array(account).length(2) });
@@ -36,7 +42,8 @@ export default function plugin(bb: BbPluginApi) {
           const value = { name, ...parseUsage(stdout), error: null };
           cache.set(name, { value, time: Date.now() });
           return value;
-        } catch {
+        } catch (cause) {
+          bb.log.warn(`usage failed for ${name}: ${cause instanceof Error ? cause.message.split("\n")[0] : String(cause)}`);
           return { name, groups: null, updatedAt: null, error: "Не удалось получить лимиты. Проверьте вход в аккаунт и повторите попытку." };
         }
       }));
