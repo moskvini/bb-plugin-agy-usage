@@ -14,7 +14,7 @@ const bucket = z.object({
 });
 const groups = z.array(z.object({ name: z.string().max(200), buckets: z.array(bucket).max(20) })).min(1).max(20);
 const account = z.object({ name: z.string(), groups: groups.nullable(), updatedAt: z.string().nullable(), error: z.string().nullable() });
-const result = z.object({ accounts: z.array(account).length(2) });
+const result = z.object({ accounts: z.array(account).length(3) });
 export const rpcContract = defineRpcContract({ usage: { input: z.null(), output: result } });
 const execFileAsync = promisify(execFile);
 
@@ -33,6 +33,7 @@ export default function plugin(bb: BbPluginApi) {
       const profiles = [
         { name: "Antigravity — основной", executable: join(home, ".local", "bin", "agy"), args: ["usage", "--json"] },
         { name: "Antigravity — второй", executable: join(home, "Agents", "agyw-runtime", "node_modules", ".bin", "agyw"), args: ["exec", "second", "usage", "--json"] },
+        { name: "Antigravity — третий", executable: join(home, "Agents", "agyw-runtime", "node_modules", ".bin", "agyw"), args: ["exec", "third", "usage", "--json"] },
       ];
       const accounts = await Promise.all(profiles.map(async ({ name, executable, args }) => {
         const cached = cache.get(name);
